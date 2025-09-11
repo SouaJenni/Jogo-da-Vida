@@ -1,0 +1,30 @@
+let rows = 10;
+let columns = 10;
+let grid;
+
+function make2DArray (rows, columns) {
+    let array = [];
+    for (let i = 0; i < rows; i++) {
+        array[i] = new Array(columns);
+    }
+    console.log("array", array);
+    return array;
+}
+
+function setup() {
+    createCanvas(400, 400);
+
+    grid = make2DArray(rows, columns);
+
+    for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < columns; j++) {
+            grid[i][j] = Math.floor(random(2));
+        }
+    }
+    console.log("grid", grid);
+}
+
+function draw() {
+    // background(220);
+    // ellipse(200, 200, 100, 100);
+}
