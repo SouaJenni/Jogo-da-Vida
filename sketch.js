@@ -1,6 +1,7 @@
-let rows = 10;
-let columns = 10;
+let rows;
+let columns;
 let grid;
+let squareSize = 40;
 
 function make2DArray (rows, columns) {
     let array = [];
@@ -13,9 +14,9 @@ function make2DArray (rows, columns) {
 
 function setup() {
     createCanvas(400, 400);
-
+    rows = width / squareSize;
+    columns = height / squareSize;
     grid = make2DArray(rows, columns);
-
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < columns; j++) {
             grid[i][j] = Math.floor(random(2));
@@ -25,6 +26,15 @@ function setup() {
 }
 
 function draw() {
-    // background(220);
-    // ellipse(200, 200, 100, 100);
+    background(0);
+    for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < columns; j++) {
+            x = i * squareSize;
+            y = j * squareSize;
+            if(grid[i][j] === 1){
+                fill(255);
+                rect(x, y, squareSize, squareSize);
+            }
+        }
+    }
 }
